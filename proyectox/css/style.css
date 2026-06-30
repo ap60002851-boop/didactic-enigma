@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8fafc;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#d62828,#054058);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 50px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* LOGO */
+header h1{
+    color:white;
+    font-size:2rem;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* MENÚ */
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:10px;
+}
+
+nav ul li a{
+    text-decoration:none;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    font-size:15px;
+    font-weight:500;
+
+    transition:all .3s ease;
+}
+
+/* HOVER */
+nav ul li a:hover{
+    background:#ffd60a;
+    color:#222;
+    transform:translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    header h1{
+        font-size:1.6rem;
+    }
+
+    nav ul li a{
+        font-size:14px;
+        padding:8px 14px;
+    }
+}
+/* ==========================================================================
+   RESET & VARIABLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-black: #0d0d0d;
+    --card-black: #1a1a1a;
+    --primary-red: #e60026;
+    --primary-yellow: #ffcc00;
+    --text-white: #ffffff;
+    --text-gray: #a6a6a6;
+}
+
+/* ==========================================================================
+   SECCIÓN PRINCIPAL (RESPONSIVA)
+   ========================================================================== */
+.world-cup-section {
+    background: radial-gradient(circle at 80% 20%, #260007 0%, var(--bg-black) 70%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+    color: var(--text-white);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column; /* Móvil primero */
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Bloque de Texto */
+.content-left {
+    flex: 1;
+    text-align: center;
+    z-index: 2;
+}
+
+.content-left h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.content-left .highlight {
+    color: var(--primary-yellow);
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+}
+
+.content-left p {
+    color: var(--text-gray);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-action {
+    background: linear-gradient(45deg, var(--primary-red), var(--primary-yellow));
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--bg-black);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(230, 0, 38, 0.4);
+}
+
+/* Bloque de la Animación */
+.content-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ==========================================================================
+   ANIMACIÓN Y ELEMENTOS DE LA COPA
+   ========================================================================== */
+.trophy-stage {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Efecto de brillo de fondo */
+.glow-effect {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: var(--primary-red);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* Contenedor del Trofeo Animado */
+.trophy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: floatTrophy 4s infinite ease-in-out;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+}
+
+/* El Mundo (Parte superior) */
+.world {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary-yellow) 30%, #b38f00 70%);
+    border-radius: 50%;
+    box-shadow: inset -10px -10px 20px rgba(0,0,0,0.4),
+                0 0 30px rgba(255, 204, 0, 0.3);
+    position: relative;
+}
+
+/* Cuerpo estilizado de la copa */
+.body-cup {
+    width: 60px;
+    height: 110px;
+    background: linear-gradient(90deg, #b38f00 0%, var(--primary-yellow) 50%, #806600 100%);
+    margin-top: -15px;
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%); /* Forma cónica invertida */
+    border-radius: 0 0 20px 20px;
+}
+
+/* Base del trofeo */
+.base-cup {
+    width: 110px;
+    height: 45px;
+    background: #1f1f1f;
+    border-radius: 5px;
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 0;
+    border: 2px solid #333;
+}
+
+/* Líneas de la base con los colores solicitados */
+.stripe {
+    width: 100%;
+    height: 6px;
+}
+.red-stripe { background-color: var(--primary-red); }
+.yellow-stripe { background-color: var(--primary-yellow); }
+
+
+/* ==========================================================================
+   KEYFRAMES (ANIMACIONES CSS)
+   ========================================================================== */
+
+/* Hace flotar la copa y balancearse suavemente */
+@keyframes floatTrophy {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Pulso del aura trasera */
+@keyframes pulseGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.2;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.4;
+        background: var(--primary-yellow);
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row; /* Pantallas medianas/grandes: En paralelo */
+        text-align: left;
+    }
+    
+    .content-left {
+        text-align: left;
+    }
+    
+    .content-left h1 {
+        font-size: 3.8rem;
+    }
+    
+    .content-left p {
+        margin-left: 0;
+        font-size: 1.1rem;
+    }
+    
+    .trophy-stage {
+        width: 400px;
+        height: 450px;
+    }
+    
+    .world {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .body-cup {
+        width: 80px;
+        height: 140px;
+    }
+    
+    .base-cup {
+        width: 140px;
+        height: 55px;
+    }
+}
+
+/*estos son los estilos de la tabla del archivo listado.php*
+/* ==========================================================================
+   ESTILOS MODERNOS PARA LA TABLA DE ALUMNOS (listado.php)
+   ========================================================================== */
+
+/* Contenedor general de la sección */
+.listado-section {
+    padding: 3rem 2rem;
+    background-color: #0b0b0f; /* Fondo oscuro a juego con tu web */
+}
+
+.container-fluid {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Cabecera de la sección (Título y descripción) */
+.table-header {
+    margin-bottom: 2rem;
+}
+
+.table-header h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.highlight {
+    color: #ffd700; /* Color dorado premium */
+}
+
+.table-header p {
+    color: #8a8a98;
+    font-size: 0.95rem;
+}
+
+/* CONTENEDOR RESPONSIVO: Activa el scroll horizontal en celulares */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; 
+    background-color: #12121a; /* Fondo de la tarjeta de la tabla */
+    border-radius: 12px;
+    border: 1px solid #1f1f2e;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Estructura base de la tabla */
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+    min-width: 1250px; /* Obliga a mantener las columnas legibles en pantallas chicas */
+}
+
+/* Estilos de los encabezados (Las columnas fijas) */
+.table-custom th {
+    background-color: #161622;
+    color: #ffd700; /* Texto dorado para los títulos */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.8px;
+    padding: 1.2rem 1rem;
+    border-bottom: 2px solid #1f1f2e;
+}
+
+/* Estilos de las celdas de datos */
+.table-custom td {
+    padding: 1rem;
+    border-bottom: 1px solid #1f1f2e;
+    color: #e1e1e6;
+    white-space: nowrap; /* Evita que los datos largos se rompan en dos líneas */
+    vertical-align: middle;
+}
+
+/* Efecto Hover: Resalta la fila al pasar el mouse */
+.table-custom tbody tr:hover {
+    background-color: #191924; 
+}
+
+/* Etiqueta de Estado (Active/Inactivo) */
+.status-badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-badge.active {
+    background-color: rgba(46, 204, 113, 0.15);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+/* BOTONES DE ACCIÓN: EDITAR Y ELIMINAR */
+.text-center {
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+}
+
+.btn-table {
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Botón Editar (Azul moderno) */
+.btn-edit {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-edit:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Botón Eliminar (Rojo moderno) */
+.btn-delete {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-delete:hover {
+    background-color: #b91c1c;
+    transform: translateY(-1px);
+}
+.btn-delete:hover {
+    background-color: #b91c1c;
+    transform: translateY(-1px);
+}
+
+/* PEGA DESDE AQUÍ */
+
+.form-box{
+    background:#16161f;
+    padding:40px;
+    border-radius:15px;
+    max-width:900px;
+    margin:auto;
+}
+
+.form-box form{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    color:#fff;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.form-control{
+    width:100%;
+    padding:12px;
+    border:1px solid #555;
+    border-radius:8px;
+    font-size:16px;
+    background:#fff;
+}
+
+.form-actions{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.btn-form{
+    text-decoration:none;
+}
